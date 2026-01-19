@@ -1,10 +1,16 @@
 package com.example.addressbookfx;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class OtherLabsController {
 
@@ -24,7 +30,6 @@ public class OtherLabsController {
         secondImage = new Image(
                 getClass().getResource("/com/example/addressbookfx/imag2.jpg").toExternalForm()
         );
-
     }
 
     @FXML
@@ -32,5 +37,22 @@ public class OtherLabsController {
         imageView.setImage(secondImage);
         infoLabel.setText("Зображення успішно змінено!");
         changeBtn.setDisable(true);
+    }
+
+    @FXML
+    private void onOpenLab6() {
+        try {
+            FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("lab6.fxml"));
+            Scene scene = new Scene(loader.load(), 900, 340);
+
+            Stage stage = new Stage();
+            stage.setTitle("Lab 6");
+            stage.initOwner(imageView.getScene().getWindow());
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.setScene(scene);
+            stage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
