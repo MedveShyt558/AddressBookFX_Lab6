@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.addressbookfx.ContactsViewController">
+
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="nameColumn" text="Імʼя"/>
+                <TableColumn fx:id="phoneColumn" text="Телефон"/>
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>

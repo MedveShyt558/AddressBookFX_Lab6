@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.addressbookfx.HelloController"
+            prefHeight="400.0" prefWidth="600.0">
+
+    <top>
+        <VBox spacing="12" BorderPane.alignment="CENTER">
+            <children>
+
+                <HBox alignment="CENTER" spacing="20">
+                    <children>
+                        <Button text="ДОДАТИ" onAction="#onAdd"/>
+                        <Button text="РЕДАГУВАТИ" onAction="#onEdit"/>
+                        <Button text="ВИДАЛИТИ" onAction="#onDelete"/>
+                        <Button text="Other Labs" onAction="#onOtherLabs"/>
+                        <Button text="Друге вікно" onAction="#onOpenSecondWindow"/>
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <children>
+                        <Label text="ДАНІ ПРО КОРИСТУВАЧА"/>
+                        <TextField fx:id="searchField"
+                                   promptText="ПІП або телефон"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button text="Пошук" onAction="#onSearch"/>
+                    </children>
+                </HBox>
+
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="contactsTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="nameColumn" text="ПІП"/>
+                <TableColumn fx:id="phoneColumn" text="ТЕЛЕФОН"/>
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>
